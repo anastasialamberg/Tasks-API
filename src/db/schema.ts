@@ -14,7 +14,7 @@ export const tasks = sqliteTable("tasks", {
     .default(false),
   createdAt: integer("created_at", { mode: "timestamp" })
     .default(defaultNow),
-  updateAt: integer("update_at", { mode: "timestamp" })
+  updatedAt: integer("updated_at", { mode: "timestamp" })
     .default(defaultNow)
     .$onUpdate(() => new Date()),
 });
@@ -29,7 +29,7 @@ export const insertTaskSchema = createInsertSchema(tasks, {
   .omit({
     id: true,
     createdAt: true,
-    updateAt: true,
+    updatedAt: true,
   });
 
 export const patchTaskSchema = insertTaskSchema.partial();

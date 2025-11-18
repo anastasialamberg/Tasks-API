@@ -3,5 +3,5 @@ CREATE TABLE `tasks` (
 	`name` text NOT NULL,
 	`done` integer DEFAULT false NOT NULL,
 	`created_at` integer DEFAULT (cast((julianday('now') - 2440587.5) * 86400000 as integer)),
-	`update_at` integer
+	`updated_at` integer
 );
